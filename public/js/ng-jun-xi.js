@@ -1,14 +1,13 @@
+
 // Get the ingredient container and Add Ingredient button
 const ingredientList = document.getElementById("ingredientList");
 const addIngredientBtn = document.getElementById("addIngredientBtn");
 
 // Add a new ingredient row
 addIngredientBtn.addEventListener("click", function () {
-    // Create a new ingredient row
     const newIngredientRow = document.createElement("div");
     newIngredientRow.classList.add("ingredient-row");
 
-    // Add the ingredient input fields
     newIngredientRow.innerHTML = `
         <label>Ingredient Name:</label>
         <input type="text" class="ingredient-name"
@@ -37,41 +36,12 @@ addIngredientBtn.addEventListener("click", function () {
         </button>
     `;
 
-    // Add the new row to the ingredient container
     ingredientList.appendChild(newIngredientRow);
 });
 
 // Remove an ingredient row
 ingredientList.addEventListener("click", function (event) {
     if (event.target.classList.contains("remove-ingredient")) {
-        // Get the main recipe details
-        const recipeName = document.getElementById("name").value.trim();
-        const description = document.getElementById("description").value.trim();
-        const category = document.getElementById("category").value;
-        const instructions = document.getElementById("instructions").value.trim();
-
-        const prepTime = Number(document.getElementById("prepTime").value);
-        const cookTime = Number(document.getElementById("cookTime").value);
-        const servings = Number(document.getElementById("servings").value);
-
-        // Validate required text fields
-        if (!recipeName || !description || !category || !instructions) {
-            alert("Please fill in all required recipe details.");
-            return;
-        }
-
-        // Validate preparation and cooking time
-        if (prepTime < 0 || cookTime < 0 ||
-            !Number.isFinite(prepTime) || !Number.isFinite(cookTime)) {
-            alert("Preparation and cooking times must be valid non-negative numbers.");
-            return;
-        }
-
-        // Validate servings
-        if (!Number.isInteger(servings) || servings < 1) {
-            alert("Servings must be a whole number of at least 1.");
-            return;
-        }
         const ingredientRows = ingredientList.querySelectorAll(".ingredient-row");
 
         if (ingredientRows.length > 1) {
@@ -86,8 +56,40 @@ ingredientList.addEventListener("click", function (event) {
 const createRecipeForm = document.getElementById("createRecipeForm");
 
 // Handle form submission
-createRecipeForm.addEventListener("submit", function (event) {
+createRecipeForm.addEventListener("submit", async function (event) {
     event.preventDefault();
+
+    // Get the main recipe details
+    const recipeName = document.getElementById("name").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const category = document.getElementById("category").value;
+    const instructions = document.getElementById("instructions").value.trim();
+
+    const prepTime = Number(document.getElementById("prepTime").value);
+    const cookTime = Number(document.getElementById("cookTime").value);
+    const servings = Number(document.getElementById("servings").value);
+
+    // Validate required text fields
+    if (!recipeName || !description || !category || !instructions) {
+        alert("Please fill in all required recipe details.");
+        return;
+    }
+
+    // Validate preparation and cooking time
+    if (
+        prepTime < 0 || cookTime < 0 ||
+        !Number.isInteger(prepTime) ||
+        !Number.isInteger(cookTime)
+    ) {
+        alert("Preparation and cooking times must be valid non-negative whole numbers.");
+        return;
+    }
+
+    // Validate servings
+    if (!Number.isInteger(servings) || servings < 1) {
+        alert("Servings must be a whole number of at least 1.");
+        return;
+    }
 
     // Get all ingredient rows
     const ingredientRows = ingredientList.querySelectorAll(".ingredient-row");
@@ -104,11 +106,61 @@ createRecipeForm.addEventListener("submit", function (event) {
         const quantity = Number(row.querySelector(".ingredient-quantity").value);
         const unit = row.querySelector(".ingredient-unit").value;
 
-        if (name === "" || quantity <= 0 || !Number.isFinite(quantity) || unit === "") {
+        if (
+            name === "" ||
+            quantity <= 0 ||
+            !Number.isFinite(quantity) ||
+            unit === ""
+        ) {
             alert("Please enter valid details for all ingredients.");
             return;
         }
     }
 
-    alert("Frontend validation passed!");
+    // Collect all ingredient details
+    const ingredients = [];
+
+    for (const row of ingredientRows) {
+        ingredients.push({
+            name: row.querySelector(".ingredient-name").value.trim(),
+            quantity: Number(row.querySelector(".ingredient-quantity").value),
+            unit: row.querySelector(".ingredient-unit").value
+        });
+    }
+
+    // Prepare recipe data
+    const recipeData = {
+        name: recipeName,
+        description: description,
+        category: category,
+        ingredients: ingredients,
+        instructions: instructions,
+        prepTime: prepTime,
+        cookTime: cookTime,
+        servings: servings
+    };
+
+    // Send recipe data to the backend
+    try {
+        const response = await fetch("/create-recipe", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(recipeData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert(result.message);
+            createRecipeForm.reset();
+        } else {
+            alert(result.message);
+        }
+
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Unable to connect to the server.");
+    }
 });

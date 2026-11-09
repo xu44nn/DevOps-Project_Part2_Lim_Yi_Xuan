@@ -1,1 +1,19 @@
-[]
+[
+    {
+        "id": "f2505030-b7af-4dc4-bf0b-cde059ec65ca",
+        "name": "Fried Rice",
+        "description": "Simple egg fried rice",
+        "category": "Lunch",
+        "ingredients": [
+            {
+                "name": "Rice",
+                "quantity": 2,
+                "unit": "cups"
+            }
+        ],
+        "instructions": "Fry the rice with eggs",
+        "prepTime": 10,
+        "cookTime": 12,
+        "servings": 2
+    }
+]
