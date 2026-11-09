@@ -3,33 +3,40 @@
 const ingredientList = document.getElementById("ingredientList");
 const addIngredientBtn = document.getElementById("addIngredientBtn");
 
-// Add a new ingredient row
+
+ // Add a new ingredient row
 addIngredientBtn.addEventListener("click", function () {
     const newIngredientRow = document.createElement("div");
     newIngredientRow.classList.add("ingredient-row");
 
     newIngredientRow.innerHTML = `
-        <label>Ingredient Name:</label>
-        <input type="text" class="ingredient-name"
-               placeholder="e.g. Rice" required>
+        <div class="form-group">
+            <label>Ingredient Name:</label>
+            <input type="text" class="ingredient-name"
+                   placeholder="e.g. Rice" required>
+        </div>
 
-        <label>Quantity:</label>
-        <input type="number" class="ingredient-quantity"
-               placeholder="e.g. 2" min="0.01"
-               step="any" required>
+        <div class="form-group">
+            <label>Quantity:</label>
+            <input type="number" class="ingredient-quantity"
+                   placeholder="e.g. 2" min="0.01"
+                   step="any" required>
+        </div>
 
-        <label>Unit:</label>
-        <select class="ingredient-unit" required>
-            <option value="">Select unit</option>
-            <option value="g">g</option>
-            <option value="kg">kg</option>
-            <option value="ml">ml</option>
-            <option value="L">L</option>
-            <option value="cups">cups</option>
-            <option value="tbsp">tbsp</option>
-            <option value="tsp">tsp</option>
-            <option value="pieces">pieces</option>
-        </select>
+        <div class="form-group">
+            <label>Unit:</label>
+            <select class="ingredient-unit" required>
+                <option value="">Select unit</option>
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="ml">ml</option>
+                <option value="L">L</option>
+                <option value="cups">cups</option>
+                <option value="tbsp">tbsp</option>
+                <option value="tsp">tsp</option>
+                <option value="pieces">pieces</option>
+            </select>
+        </div>
 
         <button type="button" class="remove-ingredient">
             Remove
@@ -38,6 +45,7 @@ addIngredientBtn.addEventListener("click", function () {
 
     ingredientList.appendChild(newIngredientRow);
 });
+
 
 // Remove an ingredient row
 ingredientList.addEventListener("click", function (event) {
