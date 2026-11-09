@@ -1,0 +1,114 @@
+// Get the ingredient container and Add Ingredient button
+const ingredientList = document.getElementById("ingredientList");
+const addIngredientBtn = document.getElementById("addIngredientBtn");
+
+// Add a new ingredient row
+addIngredientBtn.addEventListener("click", function () {
+    // Create a new ingredient row
+    const newIngredientRow = document.createElement("div");
+    newIngredientRow.classList.add("ingredient-row");
+
+    // Add the ingredient input fields
+    newIngredientRow.innerHTML = `
+        <label>Ingredient Name:</label>
+        <input type="text" class="ingredient-name"
+               placeholder="e.g. Rice" required>
+
+        <label>Quantity:</label>
+        <input type="number" class="ingredient-quantity"
+               placeholder="e.g. 2" min="0.01"
+               step="any" required>
+
+        <label>Unit:</label>
+        <select class="ingredient-unit" required>
+            <option value="">Select unit</option>
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+            <option value="ml">ml</option>
+            <option value="L">L</option>
+            <option value="cups">cups</option>
+            <option value="tbsp">tbsp</option>
+            <option value="tsp">tsp</option>
+            <option value="pieces">pieces</option>
+        </select>
+
+        <button type="button" class="remove-ingredient">
+            Remove
+        </button>
+    `;
+
+    // Add the new row to the ingredient container
+    ingredientList.appendChild(newIngredientRow);
+});
+
+// Remove an ingredient row
+ingredientList.addEventListener("click", function (event) {
+    if (event.target.classList.contains("remove-ingredient")) {
+        // Get the main recipe details
+        const recipeName = document.getElementById("name").value.trim();
+        const description = document.getElementById("description").value.trim();
+        const category = document.getElementById("category").value;
+        const instructions = document.getElementById("instructions").value.trim();
+
+        const prepTime = Number(document.getElementById("prepTime").value);
+        const cookTime = Number(document.getElementById("cookTime").value);
+        const servings = Number(document.getElementById("servings").value);
+
+        // Validate required text fields
+        if (!recipeName || !description || !category || !instructions) {
+            alert("Please fill in all required recipe details.");
+            return;
+        }
+
+        // Validate preparation and cooking time
+        if (prepTime < 0 || cookTime < 0 ||
+            !Number.isFinite(prepTime) || !Number.isFinite(cookTime)) {
+            alert("Preparation and cooking times must be valid non-negative numbers.");
+            return;
+        }
+
+        // Validate servings
+        if (!Number.isInteger(servings) || servings < 1) {
+            alert("Servings must be a whole number of at least 1.");
+            return;
+        }
+        const ingredientRows = ingredientList.querySelectorAll(".ingredient-row");
+
+        if (ingredientRows.length > 1) {
+            event.target.closest(".ingredient-row").remove();
+        } else {
+            alert("At least one ingredient is required.");
+        }
+    }
+});
+
+// Get the Create Recipe form
+const createRecipeForm = document.getElementById("createRecipeForm");
+
+// Handle form submission
+createRecipeForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    // Get all ingredient rows
+    const ingredientRows = ingredientList.querySelectorAll(".ingredient-row");
+
+    // Check that at least one ingredient exists
+    if (ingredientRows.length === 0) {
+        alert("At least one ingredient is required.");
+        return;
+    }
+
+    // Validate each ingredient
+    for (const row of ingredientRows) {
+        const name = row.querySelector(".ingredient-name").value.trim();
+        const quantity = Number(row.querySelector(".ingredient-quantity").value);
+        const unit = row.querySelector(".ingredient-unit").value;
+
+        if (name === "" || quantity <= 0 || !Number.isFinite(quantity) || unit === "") {
+            alert("Please enter valid details for all ingredients.");
+            return;
+        }
+    }
+
+    alert("Frontend validation passed!");
+});
