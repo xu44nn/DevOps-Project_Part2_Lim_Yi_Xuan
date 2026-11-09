@@ -94,6 +94,19 @@ async function createRecipe(req, res) {
                 throw error;
             }
         }
+        // Check for duplicate recipe names
+        // Check for duplicate recipe names
+        const duplicateRecipe = recipes.some(recipe =>
+            typeof recipe.name === 'string' &&
+            recipe.name.trim().toLowerCase() === name.trim().toLowerCase()
+        );
+
+        if (duplicateRecipe) {
+            return res.status(409).json({
+                success: false,
+                message: 'A recipe with this name already exists.'
+            });
+        }
 
         // Create new recipe
         const newRecipe = {
