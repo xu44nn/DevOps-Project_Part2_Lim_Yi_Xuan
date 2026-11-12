@@ -4,14 +4,20 @@ const ingredientList = document.getElementById("ingredientList");
 const addIngredientBtn = document.getElementById("addIngredientBtn");
 
 
-// Set custom validation messages for required fields
-function setRequiredFieldMessage(field, message) {
+// Set custom validation messages for required fields and minimum length
+function setRequiredFieldMessage(field, requiredMessage, minLength = 0, minLengthMessage = "") {
     if (!field) return;
 
     const updateMessage = function () {
-        field.setCustomValidity(
-            field.value.trim() === "" ? message : ""
-        );
+        const value = field.value.trim();
+
+        if (value === "") {
+            field.setCustomValidity(requiredMessage);
+        } else if (minLength > 0 && value.length < minLength) {
+            field.setCustomValidity(minLengthMessage);
+        } else {
+            field.setCustomValidity("");
+        }
     };
 
     field.addEventListener("input", updateMessage);
@@ -23,9 +29,11 @@ function setRequiredFieldMessage(field, message) {
 // Custom messages for the existing ingredient row(s)
 ingredientList.querySelectorAll(".ingredient-row").forEach(row => {
     setRequiredFieldMessage(
-        row.querySelector(".ingredient-name"),
-        "Please enter an ingredient name."
-    );
+    row.querySelector(".ingredient-name"),
+    "Please enter an ingredient name.",
+    2,
+    "Ingredient name must be at least 2 characters."
+);
 
     setRequiredFieldMessage(
         row.querySelector(".ingredient-quantity"),
@@ -51,7 +59,7 @@ addIngredientBtn.addEventListener("click", function () {
         <div class="form-group">
             <label>Ingredient Name:</label>
             <input type="text" class="ingredient-name"
-                   placeholder="e.g. Rice" required>
+       placeholder="e.g. Rice" minlength="2" required>
         </div>
 
         <div class="form-group">
@@ -82,9 +90,11 @@ addIngredientBtn.addEventListener("click", function () {
     `;
     // Custom messages for ingredient fields
     setRequiredFieldMessage(
-        newIngredientRow.querySelector(".ingredient-name"),
-        "Please enter an ingredient name."
-    );
+    newIngredientRow.querySelector(".ingredient-name"),
+    "Please enter an ingredient name.",
+    2,
+    "Ingredient name must be at least 2 characters."
+);
 
     setRequiredFieldMessage(
         newIngredientRow.querySelector(".ingredient-quantity"),
@@ -118,12 +128,16 @@ const createRecipeForm = document.getElementById("createRecipeForm");
 // Custom messages for required recipe fields
 setRequiredFieldMessage(
     document.getElementById("name"),
-    "Please enter a recipe name."
+    "Please enter a recipe name.",
+    3,
+    "Recipe name must be at least 3 characters."
 );
 
 setRequiredFieldMessage(
     document.getElementById("description"),
-    "Please enter a recipe description."
+    "Please enter a recipe description.",
+    10,
+    "Description must be at least 10 characters."
 );
 
 setRequiredFieldMessage(
@@ -133,8 +147,20 @@ setRequiredFieldMessage(
 
 setRequiredFieldMessage(
     document.getElementById("instructions"),
-    "Please enter the cooking instructions."
+    "Please enter the cooking instructions.",
+    10,
+    "Instructions must be at least 10 characters."
 );
+
+// Refresh validation messages after resetting the form
+createRecipeForm.addEventListener("reset", function () {
+    setTimeout(() => {
+        createRecipeForm.querySelectorAll("input, textarea, select")
+            .forEach(field => {
+                field.dispatchEvent(new Event("input"));
+            });
+    }, 0);
+});
 
 
 // Handle form submission
