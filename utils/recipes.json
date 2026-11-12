@@ -32,5 +32,49 @@
         "prepTime": 10,
         "cookTime": 15,
         "servings": 2
+    },
+    {
+        "id": "f508cc00-308a-4b7a-a1ab-8834ddf0e99f",
+        "name": "Fried Rice Test",
+        "description": "A simple fried rice recipe",
+        "category": "Dinner",
+        "ingredients": [
+            {
+                "name": "Rice",
+                "quantity": 2,
+                "unit": "cups"
+            },
+            {
+                "name": "Egg",
+                "quantity": 1,
+                "unit": "pieces"
+            }
+        ],
+        "instructions": "Cook the rice and mix with egg in a hot pan.",
+        "prepTime": 10,
+        "cookTime": 15,
+        "servings": 2
+    },
+    {
+        "id": "80ab3f82-275a-4327-acf5-043c96cb3a1d",
+        "name": "ABC",
+        "description": "A simple fried rice recipe",
+        "category": "Dinner",
+        "ingredients": [
+            {
+                "name": "AB",
+                "quantity": 2,
+                "unit": "cups"
+            },
+            {
+                "name": "Egg",
+                "quantity": 1,
+                "unit": "pieces"
+            }
+        ],
+        "instructions": "Cook the rice and mix with egg in a hot pan.",
+        "prepTime": 10,
+        "cookTime": 15,
+        "servings": 2
     }
 ]
