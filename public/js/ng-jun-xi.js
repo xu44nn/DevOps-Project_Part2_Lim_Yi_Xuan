@@ -4,7 +4,45 @@ const ingredientList = document.getElementById("ingredientList");
 const addIngredientBtn = document.getElementById("addIngredientBtn");
 
 
- // Add a new ingredient row
+// Set custom validation messages for required fields
+function setRequiredFieldMessage(field, message) {
+    if (!field) return;
+
+    const updateMessage = function () {
+        field.setCustomValidity(
+            field.value.trim() === "" ? message : ""
+        );
+    };
+
+    field.addEventListener("input", updateMessage);
+    field.addEventListener("change", updateMessage);
+
+    updateMessage();
+}
+
+// Custom messages for the existing ingredient row(s)
+ingredientList.querySelectorAll(".ingredient-row").forEach(row => {
+    setRequiredFieldMessage(
+        row.querySelector(".ingredient-name"),
+        "Please enter an ingredient name."
+    );
+
+    setRequiredFieldMessage(
+        row.querySelector(".ingredient-quantity"),
+        "Please enter an ingredient quantity."
+    );
+
+    setRequiredFieldMessage(
+        row.querySelector(".ingredient-unit"),
+        "Please select an ingredient unit."
+    );
+});
+
+
+
+
+
+// Add a new ingredient row
 addIngredientBtn.addEventListener("click", function () {
     const newIngredientRow = document.createElement("div");
     newIngredientRow.classList.add("ingredient-row");
@@ -42,7 +80,21 @@ addIngredientBtn.addEventListener("click", function () {
             Remove
         </button>
     `;
+    // Custom messages for ingredient fields
+    setRequiredFieldMessage(
+        newIngredientRow.querySelector(".ingredient-name"),
+        "Please enter an ingredient name."
+    );
 
+    setRequiredFieldMessage(
+        newIngredientRow.querySelector(".ingredient-quantity"),
+        "Please enter an ingredient quantity."
+    );
+
+    setRequiredFieldMessage(
+        newIngredientRow.querySelector(".ingredient-unit"),
+        "Please select an ingredient unit."
+    );
     ingredientList.appendChild(newIngredientRow);
 });
 
@@ -62,6 +114,28 @@ ingredientList.addEventListener("click", function (event) {
 
 // Get the Create Recipe form
 const createRecipeForm = document.getElementById("createRecipeForm");
+
+// Custom messages for required recipe fields
+setRequiredFieldMessage(
+    document.getElementById("name"),
+    "Please enter a recipe name."
+);
+
+setRequiredFieldMessage(
+    document.getElementById("description"),
+    "Please enter a recipe description."
+);
+
+setRequiredFieldMessage(
+    document.getElementById("category"),
+    "Please select a recipe category."
+);
+
+setRequiredFieldMessage(
+    document.getElementById("instructions"),
+    "Please enter the cooking instructions."
+);
+
 
 // Handle form submission
 createRecipeForm.addEventListener("submit", async function (event) {
