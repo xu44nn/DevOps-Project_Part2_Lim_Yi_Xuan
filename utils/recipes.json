@@ -76,5 +76,66 @@
         "prepTime": 10,
         "cookTime": 15,
         "servings": 2
+    },
+    {
+        "id": "4c564a24-3934-4747-bd00-5021f0792cb5",
+        "name": "chiekcn rice",
+        "description": "Fried riceFried riceFried rice",
+        "category": "Lunch",
+        "ingredients": [
+            {
+                "name": "qq1",
+                "quantity": 1,
+                "unit": "g"
+            },
+            {
+                "name": "qq1",
+                "quantity": 1,
+                "unit": "g"
+            }
+        ],
+        "instructions": "Fried riceFried riceFried rice",
+        "prepTime": 11,
+        "cookTime": 1,
+        "servings": 12
+    },
+    {
+        "id": "983de07d-3a5c-40ce-8859-e2935902ad15",
+        "name": "aaaa",
+        "description": "ccccccccccccccc",
+        "category": "Breakfast",
+        "ingredients": [
+            {
+                "name": "abc",
+                "quantity": 2,
+                "unit": "g"
+            }
+        ],
+        "instructions": "qwq1ccccccccc",
+        "prepTime": 1,
+        "cookTime": 1,
+        "servings": 1
+    },
+    {
+        "id": "4eeb506f-a370-4f5a-a182-eb4e7d13cabb",
+        "name": "CBA",
+        "description": "A simple fried rice recipe",
+        "category": "Dinner",
+        "ingredients": [
+            {
+                "name": "ABC",
+                "quantity": 2,
+                "unit": "cups"
+            },
+            {
+                "name": "Acb",
+                "quantity": 1,
+                "unit": "cups"
+            }
+        ],
+        "instructions": "Cook the rice and mix with egg in a hot pan.",
+        "prepTime": 10,
+        "cookTime": 15,
+        "servings": 2
     }
 ]

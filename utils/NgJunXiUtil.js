@@ -103,50 +103,69 @@ async function createRecipe(req, res) {
             'cups', 'tbsp', 'tsp', 'pieces'
         ];
 
-        // Validate each ingredient
-        for (const ingredient of ingredients) {
-            if (
-                !ingredient ||
-                typeof ingredient.name !== 'string' ||
-                !ingredient.name.trim()
-            ) {
-                return res.status(400).json({
-                    success: false,
-                    message: 'Please enter an ingredient name.'
-                });
-            }
+        
+// Store ingredient names to check for duplicates
+const ingredientNames = new Set();
 
-            // Validate minimum ingredient name length
-            if (ingredient.name.trim().length < 2) {
-                return res.status(400).json({
-                    success: false,
-                    message: 'Ingredient name must be at least 2 characters.'
-                });
-            }
+// Validate each ingredient
+for (const ingredient of ingredients) {
 
-            // Validate ingredient quantity
-            if (
-                typeof ingredient.quantity !== 'number' ||
-                !Number.isFinite(ingredient.quantity) ||
-                ingredient.quantity <= 0
-            ) {
-                return res.status(400).json({
-                    success: false,
-                    message: 'Ingredient quantity must be a valid positive number.'
-                });
-            }
+    // Check ingredient name
+    if (
+        !ingredient ||
+        typeof ingredient.name !== 'string' ||
+        !ingredient.name.trim()
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: 'Please enter an ingredient name.'
+        });
+    }
 
-            // Validate ingredient unit
-            if (
-                typeof ingredient.unit !== 'string' ||
-                !allowedUnits.includes(ingredient.unit.trim())
-            ) {
-                return res.status(400).json({
-                    success: false,
-                    message: 'Please select a valid ingredient unit.'
-                });
-            }
-        }
+    // Validate minimum ingredient name length
+    if (ingredient.name.trim().length < 2) {
+        return res.status(400).json({
+            success: false,
+            message: 'Ingredient name must be at least 2 characters.'
+        });
+    }
+
+    // Check for duplicate ingredient names
+    const normalizedName = ingredient.name.trim().toLowerCase();
+
+    if (ingredientNames.has(normalizedName)) {
+        return res.status(400).json({
+            success: false,
+            message: 'Duplicate ingredients are not allowed.'
+        });
+    }
+
+    ingredientNames.add(normalizedName);
+
+    // Validate ingredient quantity
+    if (
+        typeof ingredient.quantity !== 'number' ||
+        !Number.isFinite(ingredient.quantity) ||
+        ingredient.quantity <= 0
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: 'Ingredient quantity must be a valid positive number.'
+        });
+    }
+
+    // Validate ingredient unit
+    if (
+        typeof ingredient.unit !== 'string' ||
+        !allowedUnits.includes(ingredient.unit.trim())
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: 'Please select a valid ingredient unit.'
+        });
+    }
+}
+
 
         // Read existing recipes
         let recipes = [];
