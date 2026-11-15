@@ -1,7 +1,8 @@
 
 const fs = require('fs').promises;
 const path = require('path');
-const crypto = require('crypto');
+const { Recipe } = require('../models/Recipe');
+const TEMPLATE_FILE = path.join('utils', 'recipes.template.json');
 
 const RECIPES_FILE = path.join('utils', 'recipes.json');
 
@@ -127,82 +128,82 @@ async function createRecipe(req, res) {
             'cups', 'tbsp', 'tsp', 'pieces'
         ];
 
-        
-// Store ingredient names to check for duplicates
-const ingredientNames = new Set();
 
-// Validate each ingredient
-for (const ingredient of ingredients) {
+        // Store ingredient names to check for duplicates
+        const ingredientNames = new Set();
 
-    // Check ingredient name
-    if (
-        !ingredient ||
-        typeof ingredient.name !== 'string' ||
-        !ingredient.name.trim()
-    ) {
-        return res.status(400).json({
-            success: false,
-            message: 'Please enter an ingredient name.'
-        });
-    }
+        // Validate each ingredient
+        for (const ingredient of ingredients) {
 
-    // Validate minimum ingredient name length
-    if (ingredient.name.trim().length < 3) {
-        return res.status(400).json({
-            success: false,
-            message: 'Ingredient name must be at least 3 characters.'
-        });
-    }
+            // Check ingredient name
+            if (
+                !ingredient ||
+                typeof ingredient.name !== 'string' ||
+                !ingredient.name.trim()
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Please enter an ingredient name.'
+                });
+            }
 
-    // Validate ingredient name characters
-    const ingredientName = ingredient.name.trim();
+            // Validate minimum ingredient name length
+            if (ingredient.name.trim().length < 3) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Ingredient name must be at least 3 characters.'
+                });
+            }
 
-    const allowedCharacters = /^[A-Za-z0-9\s&'().,%\/-]+$/;
-    const containsLetter = /[A-Za-z]/.test(ingredientName);
+            // Validate ingredient name characters
+            const ingredientName = ingredient.name.trim();
 
-    if (!containsLetter || !allowedCharacters.test(ingredientName)) {
-        return res.status(400).json({
-            success: false,
-            message: 'Ingredient name must contain letters and only use valid characters.'
-        });
-    }
+            const allowedCharacters = /^[A-Za-z0-9\s&'().,%\/-]+$/;
+            const containsLetter = /[A-Za-z]/.test(ingredientName);
+
+            if (!containsLetter || !allowedCharacters.test(ingredientName)) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Ingredient name must contain letters and only use valid characters.'
+                });
+            }
 
 
-    // Check for duplicate ingredient names
-    const normalizedName = ingredientName.toLowerCase();
+            // Check for duplicate ingredient names
+            const normalizedName = ingredientName.toLowerCase();
 
-    if (ingredientNames.has(normalizedName)) {
-        return res.status(400).json({
-            success: false,
-            message: 'Duplicate ingredients are not allowed.'
-        });
-    }
+            if (ingredientNames.has(normalizedName)) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Duplicate ingredients are not allowed.'
+                });
+            }
 
-    ingredientNames.add(normalizedName);
+            ingredientNames.add(normalizedName);
 
-    // Validate ingredient quantity
-    if (
-        typeof ingredient.quantity !== 'number' ||
-        !Number.isFinite(ingredient.quantity) ||
-        ingredient.quantity < 0.01
-    ) {
-        return res.status(400).json({
-            success: false,
-            message: 'Ingredient quantity must be at least 0.01.'
-        });
-    }
+            // Validate ingredient quantity
+            if (
+                typeof ingredient.quantity !== 'number' ||
+                !Number.isFinite(ingredient.quantity) ||
+                ingredient.quantity < 0.01
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Ingredient quantity must be at least 0.01.'
+                });
+            }
 
-    // Validate ingredient unit
-    if (
-        typeof ingredient.unit !== 'string' ||
-        !allowedUnits.includes(ingredient.unit.trim())
-    ) {
-        return res.status(400).json({
-            success: false,
-            message: 'Please select a valid ingredient unit.'
-        });
-    }
-}
+            // Validate ingredient unit
+            if (
+                typeof ingredient.unit !== 'string' ||
+                !allowedUnits.includes(ingredient.unit.trim())
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Please select a valid ingredient unit.'
+                });
+            }
+        }
 
 
         // Read existing recipes
@@ -217,7 +218,8 @@ for (const ingredient of ingredients) {
             }
         } catch (error) {
             if (error.code === 'ENOENT') {
-                recipes = [];
+                const templateData = await fs.readFile(TEMPLATE_FILE, 'utf8');
+                recipes = JSON.parse(templateData);
             } else {
                 throw error;
             }
@@ -237,21 +239,20 @@ for (const ingredient of ingredients) {
         }
 
         // Create new recipe
-        const newRecipe = {
-            id: crypto.randomUUID(),
-            name: name.trim(),
-            description: description.trim(),
-            category: category.trim(),
-            ingredients: ingredients.map(ingredient => ({
+        const newRecipe = new Recipe(
+            name.trim(),
+            description.trim(),
+            category.trim(),
+            ingredients.map(ingredient => ({
                 name: ingredient.name.trim(),
                 quantity: ingredient.quantity,
                 unit: ingredient.unit.trim()
             })),
-            instructions: instructions.trim(),
+            instructions.trim(),
             prepTime,
             cookTime,
             servings
-        };
+        );
 
         // Add new recipe to existing recipes
         recipes.push(newRecipe);
