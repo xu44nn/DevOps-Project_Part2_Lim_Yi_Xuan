@@ -7,6 +7,17 @@ const RECIPES_FILE = path.join('utils', 'recipes.json');
 
 async function createRecipe(req, res) {
     try {
+        // Validate request body
+        if (
+            !req.body ||
+            typeof req.body !== 'object' ||
+            Array.isArray(req.body)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please provide valid recipe details.'
+            });
+        }
         // Get recipe details from frontend
         const {
             name,
@@ -39,6 +50,19 @@ async function createRecipe(req, res) {
                 message: 'Recipe name must be at least 3 characters.'
             });
         }
+        // Validate recipe name characters
+        const recipeName = name.trim();
+
+        const allowedCharacters = /^[A-Za-z0-9\s&'().,%\/-]+$/;
+        const containsLetter = /[A-Za-z]/.test(recipeName);
+
+        if (!containsLetter || !allowedCharacters.test(recipeName)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Recipe name must contain letters and only use valid characters.'
+            });
+        }
+
 
         if (description.trim().length < 10) {
             return res.status(400).json({
@@ -123,15 +147,29 @@ for (const ingredient of ingredients) {
     }
 
     // Validate minimum ingredient name length
-    if (ingredient.name.trim().length < 2) {
+    if (ingredient.name.trim().length < 3) {
         return res.status(400).json({
             success: false,
-            message: 'Ingredient name must be at least 2 characters.'
+            message: 'Ingredient name must be at least 3 characters.'
         });
     }
 
+    // Validate ingredient name characters
+    const ingredientName = ingredient.name.trim();
+
+    const allowedCharacters = /^[A-Za-z0-9\s&'().,%\/-]+$/;
+    const containsLetter = /[A-Za-z]/.test(ingredientName);
+
+    if (!containsLetter || !allowedCharacters.test(ingredientName)) {
+        return res.status(400).json({
+            success: false,
+            message: 'Ingredient name must contain letters and only use valid characters.'
+        });
+    }
+
+
     // Check for duplicate ingredient names
-    const normalizedName = ingredient.name.trim().toLowerCase();
+    const normalizedName = ingredientName.toLowerCase();
 
     if (ingredientNames.has(normalizedName)) {
         return res.status(400).json({
@@ -146,11 +184,11 @@ for (const ingredient of ingredients) {
     if (
         typeof ingredient.quantity !== 'number' ||
         !Number.isFinite(ingredient.quantity) ||
-        ingredient.quantity <= 0
+        ingredient.quantity < 0.01
     ) {
         return res.status(400).json({
             success: false,
-            message: 'Ingredient quantity must be a valid positive number.'
+            message: 'Ingredient quantity must be at least 0.01.'
         });
     }
 

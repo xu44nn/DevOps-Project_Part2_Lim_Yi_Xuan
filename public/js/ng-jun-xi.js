@@ -21,6 +21,21 @@ function showFieldError(field, message) {
 function showFormMessage(message) {
     messageElement.textContent = message;
 }
+// Validate ingredient name characters
+function isValidIngredientName(name) {
+    const allowedCharacters = /^[A-Za-z0-9\s&'().,%\/-]+$/;
+    const containsLetter = /[A-Za-z]/.test(name);
+
+    return containsLetter && allowedCharacters.test(name);
+}
+
+// Validate recipe name characters
+function isValidRecipeName(name) {
+    const allowedCharacters = /^[A-Za-z0-9\s&'().,%\/-]+$/;
+    const containsLetter = /[A-Za-z]/.test(name);
+
+    return containsLetter && allowedCharacters.test(name);
+}
 
 // Set custom validation messages for required fields and minimum length
 function setRequiredFieldMessage(field, requiredMessage, minLength = 0, minLengthMessage = "") {
@@ -59,10 +74,16 @@ function updateIngredientNameValidation() {
             continue;
         }
 
-        if (name.length < 2) {
-            nameInput.setCustomValidity("Ingredient name must be at least 2 characters.");
+        if (name.length < 3) {
+            nameInput.setCustomValidity("Ingredient name must be at least 3 characters.");
             continue;
         }
+        if (!isValidIngredientName(name)) {
+        nameInput.setCustomValidity(
+            "Ingredient name must contain letters and only use valid characters."
+        );
+        continue;
+    }
 
         const normalizedName = name.toLowerCase();
 
@@ -113,7 +134,7 @@ addIngredientBtn.addEventListener("click", function () {
         <div class="form-group">
             <label>Ingredient Name:</label>
             <input type="text" class="ingredient-name"
-                   placeholder="e.g. Rice" minlength="2" required>
+                   placeholder="e.g. Rice" minlength="3" required>
         </div>
 
         <div class="form-group">
@@ -298,7 +319,7 @@ function showBackendError(message) {
                 const field = row.querySelector(".ingredient-quantity");
                 const value = Number(field.value);
 
-                if (!Number.isFinite(value) || value <= 0) {
+                if (!Number.isFinite(value) || value < 0.01) {
                     showFieldError(field, errorMessage);
                     return;
                 }
@@ -322,10 +343,14 @@ function showBackendError(message) {
             for (const row of rows) {
                 const field = row.querySelector(".ingredient-name");
 
-                if (!field.value.trim() || field.value.trim().length < 2) {
-                    showFieldError(field, errorMessage);
-                    return;
-                }
+                if (
+                !field.value.trim() ||
+                field.value.trim().length < 3 ||
+                !isValidIngredientName(field.value.trim())
+            ) {
+                showFieldError(field, errorMessage);
+                return;
+            }
             }
 
             if (rows.length > 0) {
@@ -376,6 +401,16 @@ createRecipeForm.addEventListener("submit", async function (event) {
         showFieldError(recipeNameInput, "Recipe name must be at least 3 characters.");
         return;
     }
+
+    // Check recipe name characters
+    if (!isValidRecipeName(recipeName)) {
+        showFieldError(
+            recipeNameInput,
+            "Recipe name must contain letters and only use valid characters."
+        );
+        return;
+    }
+
 
     if (!description) {
         showFieldError(descriptionInput, "Please enter a recipe description.");
@@ -458,13 +493,23 @@ createRecipeForm.addEventListener("submit", async function (event) {
         }
 
         // Check minimum ingredient name length
-        if (name.length < 2) {
+        if (name.length < 3) {
             showFieldError(
                 nameInput,
-                "Ingredient name must be at least 2 characters."
+                "Ingredient name must be at least 3 characters."
             );
             return;
         }
+
+        // Check ingredient name characters
+        if (!isValidIngredientName(name)) {
+            showFieldError(
+                nameInput,
+                "Ingredient name must contain letters and only use valid characters."
+            );
+            return;
+        }
+
 
         // Check for duplicate ingredient names
         const normalizedName = name.toLowerCase();
@@ -480,10 +525,10 @@ createRecipeForm.addEventListener("submit", async function (event) {
         ingredientNames.add(normalizedName);
 
         // Check quantity
-        if (!Number.isFinite(quantity) || quantity <= 0) {
+        if (!Number.isFinite(quantity) || quantity < 0.01) {
             showFieldError(
                 quantityInput,
-                "Ingredient quantity must be a positive number."
+                "Ingredient quantity must be at least 0.01."
             );
             return;
         }
