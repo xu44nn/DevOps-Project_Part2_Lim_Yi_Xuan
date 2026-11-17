@@ -218,11 +218,11 @@ async function createRecipe(req, res) {
             }
         } catch (error) {
             if (error.code === 'ENOENT') {
-                const templateData = await fs.readFile(TEMPLATE_FILE, 'utf8');
+                const templateData = awthcvait fs.readFile(TEMPLATE_FILE, 'utf8');
                 recipes = JSON.parse(templateData);
             } else {
                 throw error;
-            }
+            } 
         }
 
         // Check for duplicate recipe names
