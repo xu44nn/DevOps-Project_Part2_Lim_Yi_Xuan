@@ -4,6 +4,7 @@ const express = require("express");
 // Create Express application
 const app = express();
 
+
 // Import Create Recipe function
 const { createRecipe } = require('./utils/NgJunXiUtil');
 
@@ -25,6 +26,50 @@ app.use(express.static("public"));
 app.post('/create-recipe', createRecipe);
 app.get('/recipes', getRecipes);
 app.delete('/recipes/:recipeId/ingredients/:ingredientIndex', deleteIngredient);
+
+const recipeFs = require("fs").promises;
+const recipePath = require("path");
+
+// Get all available recipes
+app.get("/api/recipes", async (req, res) => {
+    try {
+        // Locate the recipes.json file
+        const filePath = recipePath.join(
+            __dirname,
+            "utils",
+            "recipes.json"
+        );
+
+        // Read the saved recipes
+        const data = await recipeFs.readFile(filePath, "utf8");
+
+        // Convert JSON text into a JavaScript array
+        const recipes = JSON.parse(data);
+
+        // Ensure the data is an array
+        if (!Array.isArray(recipes)) {
+            return res.status(500).json({
+                message: "Invalid recipe data."
+            });
+        }
+
+        // Return all available recipes
+        return res.status(200).json(recipes);
+
+    } catch (error) {
+        // No recipe file exists yet
+        if (error.code === "ENOENT") {
+            return res.status(200).json([]);
+        }
+
+        console.error("Error retrieving recipes:", error);
+
+        return res.status(500).json({
+            message: "Unable to retrieve recipes."
+        });
+    }
+});
+
 
 // Start the server
 app.listen(PORT, function () {

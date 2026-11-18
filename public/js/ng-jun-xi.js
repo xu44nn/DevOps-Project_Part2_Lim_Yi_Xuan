@@ -79,11 +79,11 @@ function updateIngredientNameValidation() {
             continue;
         }
         if (!isValidIngredientName(name)) {
-        nameInput.setCustomValidity(
-            "Ingredient name must contain letters and only use valid characters."
-        );
-        continue;
-    }
+            nameInput.setCustomValidity(
+                "Ingredient name must contain letters and only use valid characters."
+            );
+            continue;
+        }
 
         const normalizedName = name.toLowerCase();
 
@@ -344,13 +344,13 @@ function showBackendError(message) {
                 const field = row.querySelector(".ingredient-name");
 
                 if (
-                !field.value.trim() ||
-                field.value.trim().length < 3 ||
-                !isValidIngredientName(field.value.trim())
-            ) {
-                showFieldError(field, errorMessage);
-                return;
-            }
+                    !field.value.trim() ||
+                    field.value.trim().length < 3 ||
+                    !isValidIngredientName(field.value.trim())
+                ) {
+                    showFieldError(field, errorMessage);
+                    return;
+                }
             }
 
             if (rows.length > 0) {
@@ -579,6 +579,8 @@ createRecipeForm.addEventListener("submit", async function (event) {
             createRecipeForm.reset();
             messageElement.textContent = result.message;
             messageElement.className = "form-message success";
+            // Tell the homepage to refresh the recipe list
+            window.dispatchEvent(new Event("recipe-created"));
         } else {
             showBackendError(result.message);
         }
