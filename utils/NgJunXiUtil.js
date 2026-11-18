@@ -1,11 +1,24 @@
+
 const fs = require('fs').promises;
 const path = require('path');
-const crypto = require('crypto');
+const { Recipe } = require('../models/Recipe');
+const TEMPLATE_FILE = path.join('utils', 'recipes.template.json');
 
 const RECIPES_FILE = path.join('utils', 'recipes.json');
 
 async function createRecipe(req, res) {
     try {
+        // Validate request body
+        if (
+            !req.body ||
+            typeof req.body !== 'object' ||
+            Array.isArray(req.body)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please provide valid recipe details.'
+            });
+        }
         // Get recipe details from frontend
         const {
             name,
@@ -28,6 +41,57 @@ async function createRecipe(req, res) {
             return res.status(400).json({
                 success: false,
                 message: 'Please provide all required recipe details.'
+            });
+        }
+
+        // Validate minimum text lengths
+        if (name.trim().length < 3) {
+            return res.status(400).json({
+                success: false,
+                message: 'Recipe name must be at least 3 characters.'
+            });
+        }
+        // Validate recipe name characters
+        const recipeName = name.trim();
+
+        const allowedCharacters = /^[A-Za-z0-9\s&'().,%\/-]+$/;
+        const containsLetter = /[A-Za-z]/.test(recipeName);
+
+        if (!containsLetter || !allowedCharacters.test(recipeName)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Recipe name must contain letters and only use valid characters.'
+            });
+        }
+
+
+        if (description.trim().length < 10) {
+            return res.status(400).json({
+                success: false,
+                message: 'Description must be at least 10 characters.'
+            });
+        }
+
+        if (instructions.trim().length < 10) {
+            return res.status(400).json({
+                success: false,
+                message: 'Instructions must be at least 10 characters.'
+            });
+        }
+
+        // Validate category
+        const allowedCategories = [
+            'Breakfast',
+            'Lunch',
+            'Dinner',
+            'Dessert',
+            'Snacks'
+        ];
+
+        if (!allowedCategories.includes(category.trim())) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please select a valid recipe category.'
             });
         }
 
@@ -58,24 +122,89 @@ async function createRecipe(req, res) {
             });
         }
 
+        // Allowed ingredient units
+        const allowedUnits = [
+            'g', 'kg', 'ml', 'L',
+            'cups', 'tbsp', 'tsp', 'pieces'
+        ];
+
+
+        // Store ingredient names to check for duplicates
+        const ingredientNames = new Set();
+
         // Validate each ingredient
         for (const ingredient of ingredients) {
+
+            // Check ingredient name
             if (
                 !ingredient ||
                 typeof ingredient.name !== 'string' ||
-                !ingredient.name.trim() ||
-                typeof ingredient.quantity !== 'number' ||
-                !Number.isFinite(ingredient.quantity) ||
-                ingredient.quantity <= 0 ||
-                typeof ingredient.unit !== 'string' ||
-                !ingredient.unit.trim()
+                !ingredient.name.trim()
             ) {
                 return res.status(400).json({
                     success: false,
-                    message: 'Please provide valid details for every ingredient.'
+                    message: 'Please enter an ingredient name.'
+                });
+            }
+
+            // Validate minimum ingredient name length
+            if (ingredient.name.trim().length < 3) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Ingredient name must be at least 3 characters.'
+                });
+            }
+
+            // Validate ingredient name characters
+            const ingredientName = ingredient.name.trim();
+
+            const allowedCharacters = /^[A-Za-z0-9\s&'().,%\/-]+$/;
+            const containsLetter = /[A-Za-z]/.test(ingredientName);
+
+            if (!containsLetter || !allowedCharacters.test(ingredientName)) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Ingredient name must contain letters and only use valid characters.'
+                });
+            }
+
+
+            // Check for duplicate ingredient names
+            const normalizedName = ingredientName.toLowerCase();
+
+            if (ingredientNames.has(normalizedName)) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Duplicate ingredients are not allowed.'
+                });
+            }
+
+            ingredientNames.add(normalizedName);
+
+            // Validate ingredient quantity
+            if (
+                typeof ingredient.quantity !== 'number' ||
+                !Number.isFinite(ingredient.quantity) ||
+                ingredient.quantity < 0.01
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Ingredient quantity must be at least 0.01.'
+                });
+            }
+
+            // Validate ingredient unit
+            if (
+                typeof ingredient.unit !== 'string' ||
+                !allowedUnits.includes(ingredient.unit.trim())
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Please select a valid ingredient unit.'
                 });
             }
         }
+
 
         // Read existing recipes
         let recipes = [];
@@ -89,12 +218,13 @@ async function createRecipe(req, res) {
             }
         } catch (error) {
             if (error.code === 'ENOENT') {
-                recipes = [];
+                const templateData = await fs.readFile(TEMPLATE_FILE, 'utf8');
+                recipes = JSON.parse(templateData);
             } else {
                 throw error;
-            }
+            } 
         }
-        // Check for duplicate recipe names
+
         // Check for duplicate recipe names
         const duplicateRecipe = recipes.some(recipe =>
             typeof recipe.name === 'string' &&
@@ -109,21 +239,20 @@ async function createRecipe(req, res) {
         }
 
         // Create new recipe
-        const newRecipe = {
-            id: crypto.randomUUID(),
-            name: name.trim(),
-            description: description.trim(),
-            category: category.trim(),
-            ingredients: ingredients.map(ingredient => ({
+        const newRecipe = new Recipe(
+            name.trim(),
+            description.trim(),
+            category.trim(),
+            ingredients.map(ingredient => ({
                 name: ingredient.name.trim(),
                 quantity: ingredient.quantity,
                 unit: ingredient.unit.trim()
             })),
-            instructions: instructions.trim(),
+            instructions.trim(),
             prepTime,
             cookTime,
             servings
-        };
+        );
 
         // Add new recipe to existing recipes
         recipes.push(newRecipe);
