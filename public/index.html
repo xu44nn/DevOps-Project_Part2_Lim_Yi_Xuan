@@ -11,58 +11,52 @@
 </head>
 
 <body>
+
+    <!-- Homepage Header -->
     <header class="home-header">
         <h1>Dishcovery</h1>
         <p>Your Personal Recipe Manager</p>
     </header>
 
     <main class="home-container">
-        <section class="home-welcome">
-            <h2>Welcome to Dishcovery!</h2>
-            <p>
-                Create, discover, update and manage your
-                favourite recipes in one place.
-            </p>
-        </section>
 
-        <div class="home-grid">
-
-            <!-- Create Recipe -->
-            <a href="create-recipe.html" class="home-card">
-                <h3>Create Recipe</h3>
-                <p>Add a new recipe with ingredients and instructions.</p>
-                <span class="card-action">Create Recipe</span>
-            </a>
-
-            <!-- View Recipes -->
-            <div class="home-card">
-                <h3>View Recipes</h3>
-                <p>Browse and explore your saved recipes.</p>
-                <span class="card-pending">To be connected</span>
-            </div>
-
-            <!-- Update Recipe -->
-            <div class="home-card">
-                <h3>Update Recipe</h3>
-                <p>Edit existing recipes and their details.</p>
-                <span class="card-pending">To be connected</span>
-            </div>
-
-            <!-- Delete Recipe -->
-            <div class="home-card">
-                <h3>Delete Recipe</h3>
-                <p>Remove recipes you no longer need.</p>
-                <span class="card-pending">To be connected</span>
-            </div>
-
+        <!-- Welcome Section -->
+        <div class="home-welcome">
+            <h2>My Recipe Collection</h2>
+            <p>Create, view, update and manage your recipes.</p>
         </div>
 
-        <!-- Existing Delete Ingredient Feature -->
+        <!-- Navigate to Create Recipe Page -->
+        <a href="create-recipe.html" class="create-recipe-link">
+            + Create Recipe
+        </a>
+
+        <!-- Available Recipes -->
+        <section class="home-recipes-section">
+
+            <h2>Available Recipes</h2>
+
+            <!-- Recipe Loading/Error Message -->
+            <p id="recipeListMessage" aria-live="polite"></p>
+
+            <!-- Recipe Cards -->
+            <div id="recipeGrid" class="recipe-grid">
+                <!-- Recipes displayed using JavaScript -->
+            </div>
+
+        </section>
+
+        <!-- Delete Ingredient Feature -->
         <p class="home-extra">
-            Need to remove an ingredient?
-            <a href="delete-ingredient.html">Delete Ingredient</a>
+            <a href="delete-ingredient.html">
+                Delete an Ingredient
+            </a>
         </p>
+
     </main>
+
+    <!-- Homepage Recipe Listing -->
+    <script src="js/home-recipes.js"></script>
 
 </body>
 </html>
