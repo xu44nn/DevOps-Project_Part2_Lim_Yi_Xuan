@@ -43,5 +43,56 @@
         "prepTime": 30,
         "cookTime": 30,
         "servings": 1
+    },
+    {
+        "name": "Fried Rice2",
+        "category": "Fried RiceFried RiceFried Rice",
+        "description": "Lunch",
+        "ingredients": [
+            {
+                "name": "Fried Rice",
+                "quantity": 2,
+                "unit": "ml"
+            }
+        ],
+        "instructions": "Fried Rice",
+        "prepTime": 2,
+        "cookTime": 2,
+        "servings": 2,
+        "id": "1795012985587346"
+    },
+    {
+        "name": "Fried Rice3",
+        "category": "Fried Rice",
+        "description": "Lunch",
+        "ingredients": [
+            {
+                "name": "Fried Rice",
+                "quantity": 2,
+                "unit": "g"
+            }
+        ],
+        "instructions": "Fried Rice",
+        "prepTime": 1,
+        "cookTime": 2,
+        "servings": 1,
+        "id": "1795013278376234"
+    },
+    {
+        "name": "Fried Rice4",
+        "category": "Fried Rice",
+        "description": "Lunch",
+        "ingredients": [
+            {
+                "name": "Fried Rice",
+                "quantity": 2,
+                "unit": "kg"
+            }
+        ],
+        "instructions": "Fried Rice",
+        "prepTime": 1,
+        "cookTime": 1,
+        "servings": 1,
+        "id": "1795013493412887"
     }
 ]
