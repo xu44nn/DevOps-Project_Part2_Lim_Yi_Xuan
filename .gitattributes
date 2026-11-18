@@ -1,0 +1,18 @@
+
+# Automatically detect text files
+* text=auto
+
+# Standardise JavaScript files
+*.js text eol=lf
+
+# Standardise JSON files
+*.json text eol=lf
+
+# Standardise HTML and CSS files
+*.html text eol=lf
+*.css text eol=lf
+
+# Standardise Markdown and YAML files
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

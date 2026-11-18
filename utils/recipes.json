@@ -17,203 +17,31 @@
         "servings": 2
     },
     {
-        "id": "f508cc00-308a-4b7a-a1ab-8834ddf0e99f",
-        "name": "Fried Rice Test",
-        "description": "A simple fried rice recipe",
-        "category": "Dinner",
-        "ingredients": [
-            {
-                "name": "Rice",
-                "quantity": 2,
-                "unit": "cups"
-            },
-            {
-                "name": "Egg",
-                "quantity": 1,
-                "unit": "pieces"
-            }
-        ],
-        "instructions": "Cook the rice and mix with egg in a hot pan.",
-        "prepTime": 10,
-        "cookTime": 15,
-        "servings": 2
-    },
-    {
-        "id": "80ab3f82-275a-4327-acf5-043c96cb3a1d",
-        "name": "ABC",
-        "description": "A simple fried rice recipe",
-        "category": "Dinner",
-        "ingredients": [
-            {
-                "name": "AB",
-                "quantity": 2,
-                "unit": "cups"
-            },
-            {
-                "name": "Egg",
-                "quantity": 1,
-                "unit": "pieces"
-            }
-        ],
-        "instructions": "Cook the rice and mix with egg in a hot pan.",
-        "prepTime": 10,
-        "cookTime": 15,
-        "servings": 2
-    },
-    {
-        "id": "4c564a24-3934-4747-bd00-5021f0792cb5",
-        "name": "chiekcn rice",
-        "description": "Fried riceFried riceFried rice",
+        "id": "939e9a72-8136-45d9-8d16-521e361cb8af",
+        "name": "Fried Rice",
+        "description": "Simple egg fried rice",
         "category": "Lunch",
-        "ingredients": [
-            {
-                "name": "qq1",
-                "quantity": 1,
-                "unit": "g"
-            },
-            {
-                "name": "qq2",
-                "quantity": 1,
-                "unit": "g"
-            }
-        ],
-        "instructions": "Fried riceFried riceFried rice",
-        "prepTime": 11,
-        "cookTime": 1,
-        "servings": 12
-    },
-    {
-        "id": "983de07d-3a5c-40ce-8859-e2935902ad15",
-        "name": "aaaa",
-        "description": "ccccccccccccccc",
-        "category": "Breakfast",
-        "ingredients": [
-            {
-                "name": "abc",
-                "quantity": 2,
-                "unit": "g"
-            }
-        ],
-        "instructions": "qwq1ccccccccc",
-        "prepTime": 1,
-        "cookTime": 1,
-        "servings": 1
-    },
-    {
-        "id": "4eeb506f-a370-4f5a-a182-eb4e7d13cabb",
-        "name": "CBA",
-        "description": "A simple fried rice recipe",
-        "category": "Dinner",
-        "ingredients": [
-            {
-                "name": "ABC",
-                "quantity": 2,
-                "unit": "cups"
-            },
-            {
-                "name": "Acb",
-                "quantity": 1,
-                "unit": "cups"
-            }
-        ],
-        "instructions": "Cook the rice and mix with egg in a hot pan.",
+        "ingredients": [],
+        "instructions": "Fry the rice with eggs",
         "prepTime": 10,
         "cookTime": 15,
         "servings": 2
     },
     {
-        "id": "4c6a72ea-162d-4334-ac04-e0af9071d1ce",
-        "name": "chicken",
-        "description": "fried chicken",
-        "category": "Lunch",
+        "id": "bfb76927-b3c9-49ef-a17a-01ba98f5f26f",
+        "name": "Fried Chicken",
+        "description": "KFC",
+        "category": "Dinner",
         "ingredients": [
             {
-                "name": "chicken",
-                "quantity": 1,
-                "unit": "pieces"
-            },
-            {
-                "name": "sauce",
-                "quantity": 1.2,
+                "name": "Breadflour",
+                "quantity": 900,
                 "unit": "g"
             }
         ],
-        "instructions": "Fried the chicken",
-        "prepTime": 1,
-        "cookTime": 1,
+        "instructions": "Deep fry",
+        "prepTime": 30,
+        "cookTime": 30,
         "servings": 1
-    },
-    {
-        "id": "fba0dd20-0561-4af9-baa6-ceac7a4e18f2",
-        "name": "Chicken Pasta",
-        "description": "Fried RiceFried Rice",
-        "category": "Dinner",
-        "ingredients": [
-            {
-                "name": "Fried Rice",
-                "quantity": 1,
-                "unit": "g"
-            }
-        ],
-        "instructions": "Fried RiceFried Rice",
-        "prepTime": 1,
-        "cookTime": 1,
-        "servings": 1
-    },
-    {
-        "id": "e73886e7-547d-4789-9560-7f462270697f",
-        "name": "Pasta",
-        "description": "A simple and delicious chicken pasta recipe",
-        "category": "Dinner",
-        "ingredients": [
-            {
-                "name": "Chicken Breast",
-                "quantity": 200,
-                "unit": "g"
-            },
-            {
-                "name": "Pasta",
-                "quantity": 150,
-                "unit": "g"
-            }
-        ],
-        "instructions": "Boil the pasta. Cook the chicken in a pan. Mix everything together with the sauce.",
-        "prepTime": 10,
-        "cookTime": 20,
-        "servings": 2
-    },
-    {
-        "id": "6e0d8a59-e8df-43f8-9abf-6434ccc8a97c",
-        "name": "A simple fried rice recipe",
-        "description": "aA simple fried rice recipe",
-        "category": "Dinner",
-        "ingredients": [
-            {
-                "name": "ABC",
-                "quantity": 2,
-                "unit": "cups"
-            }
-        ],
-        "instructions": "Cook the rice and mix with egg in a hot pan.",
-        "prepTime": 10,
-        "cookTime": 15,
-        "servings": 2
-    },
-    {
-        "name": "egg",
-        "category": "http://localhost:3000",
-        "description": "Breakfast",
-        "ingredients": [
-            {
-                "name": "qbc",
-                "quantity": 1,
-                "unit": "ml"
-            }
-        ],
-        "instructions": "http://localhost:3000",
-        "prepTime": 1,
-        "cookTime": 1,
-        "servings": 1,
-        "id": "1794722074007569"
     }
 ]
