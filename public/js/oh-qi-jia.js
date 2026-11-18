@@ -1,11 +1,10 @@
 
-// Delete Ingredient Feature
+// Delete Recipe Feature
 (function () {
 
     // Get HTML elements
     const recipeSelect = document.getElementById("deleteRecipe");
-    const ingredientSelect = document.getElementById("deleteIngredient");
-    const deleteButton = document.getElementById("deleteIngredientBtn");
+    const deleteButton = document.getElementById("deleteRecipeBtn");
     const deleteMessage = document.getElementById("deleteMessage");
 
     // Store recipes retrieved from backend
@@ -47,6 +46,8 @@
             });
 
         } catch (error) {
+            console.error("Load Recipes Error:", error);
+
             showMessage(
                 error.message || "Unable to load recipes.",
                 false
@@ -54,48 +55,10 @@
         }
     }
 
-
-    // Load ingredients when a recipe is selected
-    recipeSelect.addEventListener("change", function () {
-
-        const selectedRecipe = recipes.find(
-            recipe => recipe.id === recipeSelect.value
-        );
-
-        // Clear ingredient options
-        ingredientSelect.innerHTML =
-            '<option value="">Select an ingredient</option>';
-
-        deleteMessage.textContent = "";
-
-        if (!selectedRecipe) {
-            return;
-        }
-
-        // Display ingredients
-        selectedRecipe.ingredients.forEach((ingredient, index) => {
-
-            const option = document.createElement("option");
-
-            option.value = index;
-
-            option.textContent =
-                `${ingredient.name} - ${ingredient.quantity} ${ingredient.unit}` +
-                (ingredient.mandatory === true
-                    ? " (Mandatory)"
-                    : "");
-
-            ingredientSelect.appendChild(option);
-        });
-
-    });
-
-
-    // Delete selected ingredient
+    // Delete selected recipe
     deleteButton.addEventListener("click", async function () {
 
         const recipeId = recipeSelect.value;
-        const ingredientIndex = ingredientSelect.value;
 
         // Validate recipe selection
         if (!recipeId) {
@@ -103,23 +66,19 @@
             return;
         }
 
-        // Validate ingredient selection
-        if (ingredientIndex === "") {
-            showMessage("Please select an ingredient.", false);
+        // Get selected recipe
+        const selectedRecipe = recipes.find(
+            recipe => String(recipe.id) === recipeId
+        );
+
+        if (!selectedRecipe) {
+            showMessage("Recipe not found.", false);
             return;
         }
 
-        // Get selected recipe and ingredient
-        const selectedRecipe = recipes.find(
-            recipe => recipe.id === recipeId
-        );
-
-        const selectedIngredient =
-            selectedRecipe.ingredients[Number(ingredientIndex)];
-
         // Confirm deletion
         const confirmation = confirm(
-            `Are you sure you want to delete ${selectedIngredient.name}?`
+            `Are you sure you want to delete ${selectedRecipe.name}?`
         );
 
         if (!confirmation) {
@@ -130,7 +89,7 @@
 
             // Send DELETE request to backend
             const response = await fetch(
-                `/recipes/${encodeURIComponent(recipeId)}/ingredients/${ingredientIndex}`,
+                `/recipes/${encodeURIComponent(recipeId)}`,
                 {
                     method: "DELETE"
                 }
@@ -148,30 +107,17 @@
             // Reload recipes to reflect updated data
             await loadRecipes();
 
-            // Reset ingredient selection
-            ingredientSelect.innerHTML =
-                '<option value="">Select an ingredient</option>';
-
-            // Keep the same recipe selected
-            recipeSelect.value = recipeId;
-
-            // Trigger recipe selection to reload ingredients
-            recipeSelect.dispatchEvent(
-                new Event("change")
-            );
-
         } catch (error) {
 
-            console.error("Delete Ingredient Error:", error);
+            console.error("Delete Recipe Error:", error);
 
             showMessage(
-                error.message || "Unable to delete ingredient.",
+                error.message || "Unable to delete recipe.",
                 false
             );
         }
 
     });
-
 
     // Load recipes when page opens
     loadRecipes();
