@@ -2,148 +2,101 @@
 const fs = require('fs').promises;
 const path = require('path');
 
-// Path to the JSON database
 const RECIPES_FILE = path.join(__dirname, 'recipes.json');
 
-// Get all recipes from JSON database
-async function getRecipes(req, res) {
+// Get all recipes
+const getRecipes = async (req, res) => {
     try {
+        // Read recipes from JSON file
         const data = await fs.readFile(RECIPES_FILE, 'utf8');
+
+        // Convert JSON data into JavaScript array
         const recipes = JSON.parse(data);
 
-        if (!Array.isArray(recipes)) {
-            return res.status(500).json({
-                success: false,
-                message: 'Invalid recipe database format.'
-            });
-        }
-
+        // Return recipes
         return res.status(200).json({
             success: true,
             recipes: recipes
         });
 
     } catch (error) {
-        console.error('Error retrieving recipes:', error);
+        console.error("Error retrieving recipes:", error);
 
         return res.status(500).json({
             success: false,
-            message: 'Unable to retrieve recipes.'
+            message: "An error occurred while retrieving recipes."
         });
     }
-}
+};
 
-
-// Delete an ingredient from a recipe
-async function deleteIngredient(req, res) {
+// Delete an entire recipe
+const deleteRecipe = async (req, res) => {
     try {
-        // Get recipe ID and ingredient index from request
-        const { recipeId, ingredientIndex } = req.params;
+        // Get recipe ID from URL
+        const recipeId = req.params.recipeId;
 
         // Validate recipe ID
-        if (
-            typeof recipeId !== 'string' ||
-            recipeId.trim() === ''
-        ) {
+        if (!recipeId) {
             return res.status(400).json({
                 success: false,
-                message: 'A valid recipe ID is required.'
+                message: "Recipe ID is required."
             });
         }
 
-        // Validate ingredient index
-        const index = Number(ingredientIndex);
-
-        if (
-            !Number.isInteger(index) ||
-            index < 0 ||
-            String(index) !== ingredientIndex
-        ) {
-            return res.status(400).json({
-                success: false,
-                message: 'A valid ingredient index is required.'
-            });
-        }
-
-        // Read recipes from JSON database
+        // Read recipes from JSON file
         const data = await fs.readFile(RECIPES_FILE, 'utf8');
         const recipes = JSON.parse(data);
 
+        // Check that recipes data is an array
         if (!Array.isArray(recipes)) {
-            throw new Error('Invalid recipe database format.');
+            return res.status(500).json({
+                success: false,
+                message: "Invalid recipes data."
+            });
         }
 
-        // Find the requested recipe
-        const recipe = recipes.find(
-            item => item.id === recipeId
+        // Find recipe using its ID
+        const recipeIndex = recipes.findIndex(
+            recipe => recipe.id === recipeId
         );
 
         // Check whether recipe exists
-        if (!recipe) {
+        if (recipeIndex === -1) {
             return res.status(404).json({
                 success: false,
-                message: 'Recipe not found.'
+                message: "Recipe not found."
             });
         }
 
-        // Check whether recipe has an ingredients array
-        if (!Array.isArray(recipe.ingredients)) {
-            return res.status(500).json({
-                success: false,
-                message: 'Invalid ingredients data for this recipe.'
-            });
-        }
+        // Remove the entire recipe from the array
+        const deletedRecipe = recipes.splice(recipeIndex, 1)[0];
 
-        // Check whether ingredient exists
-        if (index >= recipe.ingredients.length) {
-            return res.status(404).json({
-                success: false,
-                message: 'Ingredient not found in this recipe.'
-            });
-        }
-
-        // Get the selected ingredient
-        const ingredient = recipe.ingredients[index];
-
-        // Prevent deletion of mandatory ingredients
-        if (ingredient.mandatory === true) {
-            return res.status(403).json({
-                success: false,
-                message: 'This ingredient is mandatory and cannot be deleted.'
-            });
-        }
-
-        // Remove the ingredient
-        const deletedIngredient = recipe.ingredients.splice(index, 1)[0];
-
-        // Save updated recipes into JSON database
+        // Save updated recipes back to JSON file
         await fs.writeFile(
             RECIPES_FILE,
-            JSON.stringify(recipes, null, 4),
+            JSON.stringify(recipes, null, 2),
             'utf8'
         );
 
         // Return successful response
         return res.status(200).json({
             success: true,
-            message: `${deletedIngredient.name} was deleted successfully.`,
-            deletedIngredient: deletedIngredient,
-            updatedRecipe: recipe
+            message: "Recipe deleted successfully.",
+            deletedRecipe: deletedRecipe,
+            recipes: recipes
         });
 
     } catch (error) {
-        console.error('Error deleting ingredient:', error);
+        console.error("Error deleting recipe:", error);
 
         return res.status(500).json({
             success: false,
-            message: 'An error occurred while deleting the ingredient.'
+            message: "An error occurred while deleting the recipe."
         });
     }
-}
+};
 
-
-// Export functions
 module.exports = {
-    getRecipes,
-    deleteIngredient
+    deleteRecipe,
+    getRecipes
 };
