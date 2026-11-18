@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Ingredient - Dishcovery</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <h1>Dishcovery Recipe Manager</h1>
+
+    <a href="index.html">Back to Home</a>
+
+    <section>
+        <h2>Delete Ingredient</h2>
+
+        <div class="form-group">
+            <label for="deleteRecipe">Select Recipe:</label>
+            <select id="deleteRecipe">
+                <option value="">Select a recipe</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="deleteIngredient">Select Ingredient:</label>
+            <select id="deleteIngredient">
+                <option value="">Select an ingredient</option>
+            </select>
+        </div>
+
+        <button type="button" id="deleteIngredientBtn">
+            Delete Ingredient
+        </button>
+
+        <p id="deleteMessage" aria-live="polite"></p>
+    </section>
+
+    <!-- Delete Ingredient JavaScript -->
+    <script src="js/oh-qi-jia.js"></script>
+</body>
+</html>

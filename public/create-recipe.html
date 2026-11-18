@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Recipe - Dishcovery</title>
+
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <h1>Dishcovery Recipe Manager</h1>
+
+    <!-- Back to Homepage -->
+    <a href="index.html">Back to Home</a>
+
+    <section>
+        <h2>Create a Recipe</h2>
+
+        <form id="createRecipeForm">
+
+            <!-- Recipe Name and Category -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Recipe Name:</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter recipe name"
+                        minlength="3"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category:</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Dinner">Dinner</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Snacks">Snacks</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <label for="description">Description:</label>
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Describe your recipe"
+                minlength="10"
+                required
+            ></textarea>
+
+            <!-- Ingredients -->
+            <h3>Ingredients</h3>
+
+            <div id="ingredientList">
+
+                <div class="ingredient-row">
+
+                    <div class="form-group">
+                        <label>Ingredient Name:</label>
+                        <input
+                            type="text"
+                            class="ingredient-name"
+                            placeholder="e.g. Rice"
+                            minlength="3"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity:</label>
+                        <input
+                            type="number"
+                            class="ingredient-quantity"
+                            placeholder="e.g. 2"
+                            min="0.01"
+                            step="any"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Unit:</label>
+                        <select class="ingredient-unit" required>
+                            <option value="">Select unit</option>
+                            <option value="g">g</option>
+                            <option value="kg">kg</option>
+                            <option value="ml">ml</option>
+                            <option value="L">L</option>
+                            <option value="cups">cups</option>
+                            <option value="tbsp">tbsp</option>
+                            <option value="tsp">tsp</option>
+                            <option value="pieces">pieces</option>
+                        </select>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="remove-ingredient"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Add Ingredient Button -->
+            <button type="button" id="addIngredientBtn">
+                + Add Ingredient
+            </button>
+
+            <!-- Cooking Instructions -->
+            <label for="instructions">Instructions:</label>
+            <textarea
+                id="instructions"
+                name="instructions"
+                placeholder="Enter cooking instructions"
+                minlength="10"
+                required
+            ></textarea>
+
+            <!-- Preparation Details -->
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="prepTime">
+                        Preparation Time (minutes):
+                    </label>
+                    <input
+                        type="number"
+                        id="prepTime"
+                        name="prepTime"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cookTime">
+                        Cooking Time (minutes):
+                    </label>
+                    <input
+                        type="number"
+                        id="cookTime"
+                        name="cookTime"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="servings">Servings:</label>
+                    <input
+                        type="number"
+                        id="servings"
+                        name="servings"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit">Create Recipe</button>
+
+            <!-- Success/Error Message -->
+            <p id="message" aria-live="polite"></p>
+
+        </form>
+    </section>
+
+    <!-- Create Recipe JavaScript -->
+    <script src="js/ng-jun-xi.js"></script>
+
+</body>
+</html>
