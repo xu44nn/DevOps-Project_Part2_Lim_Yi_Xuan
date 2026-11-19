@@ -111,8 +111,9 @@ function renderRecipes() {
         const updateButton = document.createElement("button");
         updateButton.type = "button";
         updateButton.textContent = "Update";
-        updateButton.disabled = true;
-        updateButton.title = "Awaiting Update Recipe integration";
+        updateButton.addEventListener("click", function () {
+            editRecipe(recipe);
+        });
 
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";

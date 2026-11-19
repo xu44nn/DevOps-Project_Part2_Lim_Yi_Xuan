@@ -55,8 +55,79 @@
 
     </main>
 
+    <!-- Edit Recipe Popup -->
+    <dialog id="editRecipeModal">
+        <h2>Edit Recipe</h2>
+
+        <form id="editRecipeForm">
+
+            <!-- Store the ID of the selected recipe -->
+            <input type="hidden" id="editRecipeId">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="editName">Recipe Name:</label>
+                    <input type="text" id="editName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editCategory">Category:</label>
+                    <select id="editCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Dinner">Dinner</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Snacks">Snacks</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="editDescription">Description:</label>
+            <textarea id="editDescription" required></textarea>
+
+            <h3>Ingredients</h3>
+            <div id="editIngredientList"></div>
+
+            <button type="button" id="editAddIngredientBtn">
+                + Add Ingredient
+            </button>
+
+            <label for="editInstructions">Instructions:</label>
+            <textarea id="editInstructions" required></textarea>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="editPrepTime">Preparation Time (minutes):</label>
+                    <input type="number" id="editPrepTime"
+                           min="0" step="1" required>
+                </div>
+
+            <div class="form-group">
+                <label for="editCookTime">Cooking Time (minutes):</label>
+                <input type="number" id="editCookTime"
+                       min="0" step="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editServings">Servings:</label>
+                <input type="number" id="editServings"
+                       min="1" step="1" required>
+            </div>
+        </div>
+
+        <button type="submit">Save Changes</button>
+        <button type="button" id="cancelEditBtn">Cancel</button>
+
+        <p id="editMessage" aria-live="polite"></p>
+    </form>
+</dialog>
+
     <!-- Homepage Recipe Listing -->
     <script src="js/home-recipes.js"></script>
+
+    <!-- Update Recipe Feature -->
+    <script src="js/lim-yi-xuan.js"></script>
 
 </body>
 </html>

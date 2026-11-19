@@ -8,6 +8,9 @@ const app = express();
 // Import Create Recipe function
 const { createRecipe } = require('./utils/NgJunXiUtil');
 
+// Import Update Recipe function
+const { updateRecipe } = require('./utils/LimYiXuanUtil');
+
 // import delete ingredient fucntion
 const {
     getRecipes,
@@ -26,6 +29,9 @@ app.use(express.static("public"));
 app.post('/create-recipe', createRecipe);
 app.get('/recipes', getRecipes);
 app.delete('/recipes/:recipeId/ingredients/:ingredientIndex', deleteIngredient);
+
+// Update Recipe route
+app.put('/update-recipe/:id', updateRecipe);
 
 const recipeFs = require("fs").promises;
 const recipePath = require("path");
