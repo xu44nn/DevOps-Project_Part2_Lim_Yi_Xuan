@@ -1,4 +1,3 @@
-
 const recipeGrid = document.getElementById("recipeGrid");
 const recipeListMessage = document.getElementById("recipeListMessage");
 
@@ -118,8 +117,47 @@ function renderRecipes() {
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
         deleteButton.textContent = "Delete";
-        deleteButton.disabled = true;
-        deleteButton.title = "Awaiting Delete Recipe integration";
+        deleteButton.className = "delete-recipe-btn";
+        deleteButton.disabled = false;
+
+        deleteButton.addEventListener("click", async () => {
+            const confirmed = confirm(
+                `Are you sure you want to delete ${recipe.name}?`
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+                deleteButton.disabled = true;
+                const response = await fetch(
+                    `/recipes/${encodeURIComponent(recipe.id)}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to delete recipe."
+                    );
+                }
+                await loadRecipes();
+                if (allRecipes.length > 0) {
+                    recipeListMessage.textContent =
+                        data.message || "Recipe deleted Successfully";
+                }
+            } catch (error) {
+                console.error("Error deleting recipe:", error);
+                recipeListMessage.textContent = error.message;
+                deleteButton.disabled = false;
+            }
+        });
+
 
         actions.append(updateButton, deleteButton);
 

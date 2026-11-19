@@ -14,7 +14,7 @@ const { updateRecipe } = require('./utils/LimYiXuanUtil');
 // import delete ingredient fucntion
 const {
     getRecipes,
-    deleteIngredient
+    deleteRecipe
 } = require('./utils/OhQiJiaUtil');
 
 // Set the port number
@@ -27,8 +27,8 @@ app.use(express.static("public"));
 
 // Create Recipe route
 app.post('/create-recipe', createRecipe);
+app.delete('/recipes/:recipeId', deleteRecipe);
 app.get('/recipes', getRecipes);
-app.delete('/recipes/:recipeId/ingredients/:ingredientIndex', deleteIngredient);
 
 // Update Recipe route
 app.put('/update-recipe/:id', updateRecipe);

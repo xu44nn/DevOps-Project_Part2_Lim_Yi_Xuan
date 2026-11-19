@@ -368,6 +368,8 @@ button[type="submit"]:hover {
     border-color: #58775b;
 }
 
+
+
 .back-home-link:focus-visible {
     outline: 2px solid #405744;
     outline-offset: 3px;
@@ -376,4 +378,20 @@ button[type="submit"]:hover {
 .create-page-header h1 {
     margin-top: 25px;
     text-align: center;
+}
+
+/* Delete Recipe button */
+.recipe-actions .delete-recipe-btn {
+    background-color: #f8e3e0;
+    color: #a83232;
+    border: 1px solid #e8b9b3;
+}
+
+.recipe-actions .delete-recipe-btn:hover {
+    background-color: #edcfca;
+}
+
+.recipe-actions .delete-recipe-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

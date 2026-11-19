@@ -1,98 +1,19 @@
 [
-    {
-        "id": "f2505030-b7af-4dc4-bf0b-cde059ec65ca",
-        "name": "Fried Rice",
-        "description": "Simple egg fried rice",
-        "category": "Lunch",
-        "ingredients": [
-            {
-                "name": "Rice",
-                "quantity": 2,
-                "unit": "cups"
-            }
-        ],
-        "instructions": "Fry the rice with eggs",
-        "prepTime": 10,
-        "cookTime": 12,
-        "servings": 2
-    },
-    {
-        "id": "939e9a72-8136-45d9-8d16-521e361cb8af",
-        "name": "Fried Rice",
-        "description": "Simple egg fried rice",
-        "category": "Lunch",
-        "ingredients": [],
-        "instructions": "Fry the rice with eggs",
-        "prepTime": 10,
-        "cookTime": 15,
-        "servings": 2
-    },
-    {
-        "id": "bfb76927-b3c9-49ef-a17a-01ba98f5f26f",
-        "name": "Fried Chicken",
-        "description": "KFC",
-        "category": "Dinner",
-        "ingredients": [
-            {
-                "name": "Breadflour",
-                "quantity": 900,
-                "unit": "g"
-            }
-        ],
-        "instructions": "Deep fry",
-        "prepTime": 30,
-        "cookTime": 30,
-        "servings": 1
-    },
-    {
-        "name": "Fried Rice2",
-        "category": "Fried RiceFried RiceFried Rice",
-        "description": "Lunch",
-        "ingredients": [
-            {
-                "name": "Fried Rice",
-                "quantity": 2,
-                "unit": "ml"
-            }
-        ],
-        "instructions": "Fried Rice",
-        "prepTime": 2,
-        "cookTime": 2,
-        "servings": 2,
-        "id": "1795012985587346"
-    },
-    {
-        "name": "Fried Rice3",
-        "category": "Fried Rice",
-        "description": "Lunch",
-        "ingredients": [
-            {
-                "name": "Fried Rice",
-                "quantity": 2,
-                "unit": "g"
-            }
-        ],
-        "instructions": "Fried Rice",
-        "prepTime": 1,
-        "cookTime": 2,
-        "servings": 1,
-        "id": "1795013278376234"
-    },
-    {
-        "name": "Fried Rice4",
-        "category": "Fried Rice",
-        "description": "Lunch",
-        "ingredients": [
-            {
-                "name": "Fried Rice",
-                "quantity": 2,
-                "unit": "kg"
-            }
-        ],
-        "instructions": "Fried Rice",
-        "prepTime": 1,
-        "cookTime": 1,
-        "servings": 1,
-        "id": "1795013493412887"
-    }
+  {
+    "id": "bfb76927-b3c9-49ef-a17a-01ba98f5f26f",
+    "name": "Fried Chicken",
+    "description": "KFC",
+    "category": "Dinner",
+    "ingredients": [
+      {
+        "name": "Breadflour",
+        "quantity": 900,
+        "unit": "g"
+      }
+    ],
+    "instructions": "Deep fry",
+    "prepTime": 30,
+    "cookTime": 30,
+    "servings": 1
+  }
 ]
