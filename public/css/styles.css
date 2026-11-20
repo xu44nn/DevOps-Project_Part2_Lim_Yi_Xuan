@@ -182,3 +182,216 @@ button[type="submit"]:hover {
         flex: 1 1 100%;
     }
 }
+
+
+/* Dishcovery Homepage */
+
+.home-header {
+    text-align: center;
+    padding: 30px 20px 15px;
+}
+
+.home-header h1 {
+    color: #405744;
+    margin-bottom: 8px;
+}
+
+.home-header p,
+.home-welcome p {
+    color: #647262;
+}
+
+.home-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.home-welcome {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.home-welcome h2,
+.home-recipes-section h2 {
+    color: #405744;
+}
+
+/* Collapsible Create Recipe */
+
+.home-create-panel {
+    margin-bottom: 30px;
+}
+
+.home-create-panel summary {
+    display: block;
+    cursor: pointer;
+    background-color: #58775b;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    list-style: none;
+}
+
+.home-create-panel summary::-webkit-details-marker {
+    display: none;
+}
+
+.home-create-panel summary:hover {
+    background-color: #405744;
+}
+
+.home-create-panel[open] summary {
+    margin-bottom: 15px;
+}
+
+.home-create-panel > section {
+    margin-top: 0;
+}
+
+/* Available Recipes */
+
+.home-recipes-section {
+    margin-top: 20px;
+}
+
+#recipeSearch {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px;
+    margin: 15px 0 20px;
+    border: 1px solid #d8ded6;
+    border-radius: 8px;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.recipe-card {
+    background-color: #fffefa;
+    padding: 22px;
+    border: 1px solid #e8e5da;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.recipe-card h3 {
+    color: #405744;
+    margin-bottom: 8px;
+}
+
+.recipe-card p {
+    color: #647262;
+    overflow-wrap: anywhere;
+}
+
+.recipe-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.recipe-actions button {
+    padding: 9px 16px;
+    border-radius: 6px;
+}
+
+.recipe-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.home-extra {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.home-extra a {
+    color: #405744;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 650px) {
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Create Recipe Navigation Button */
+.create-recipe-link {
+    display: block;
+    background-color: #58775b;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.create-recipe-link:hover {
+    background-color: #405744;
+}
+/* Create Recipe Page Header */
+.create-page-header {
+    max-width: 900px;
+    margin: 30px auto 20px;
+}
+
+/* Back to Homepage Button */
+.back-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+
+    background-color: #fffefa;
+    color: #405744;
+    border: 1px solid #d8e2d6;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.back-home-link:hover {
+    background-color: #e8efe6;
+    border-color: #58775b;
+}
+
+
+
+.back-home-link:focus-visible {
+    outline: 2px solid #405744;
+    outline-offset: 3px;
+}
+
+.create-page-header h1 {
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* Delete Recipe button */
+.recipe-actions .delete-recipe-btn {
+    background-color: #f8e3e0;
+    color: #a83232;
+    border: 1px solid #e8b9b3;
+}
+
+.recipe-actions .delete-recipe-btn:hover {
+    background-color: #edcfca;
+}
+
+.recipe-actions .delete-recipe-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
