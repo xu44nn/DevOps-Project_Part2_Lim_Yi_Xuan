@@ -240,19 +240,19 @@ async function createRecipe(req, res) {
 
         // Create new recipe
         const newRecipe = new Recipe(
-            name.trim(),
-            description.trim(),
-            category.trim(),
-            ingredients.map(ingredient => ({
-                name: ingredient.name.trim(),
-                quantity: ingredient.quantity,
-                unit: ingredient.unit.trim()
-            })),
-            instructions.trim(),
-            prepTime,
-            cookTime,
-            servings
-        );
+        name.trim(),
+        category.trim(),
+        description.trim(),
+        ingredients.map(ingredient => ({
+            name: ingredient.name.trim(),
+            quantity: ingredient.quantity,
+            unit: ingredient.unit.trim()
+        })),
+        instructions.trim(),
+        prepTime,
+        cookTime,
+        servings
+    );
 
         // Add new recipe to existing recipes
         recipes.push(newRecipe);
