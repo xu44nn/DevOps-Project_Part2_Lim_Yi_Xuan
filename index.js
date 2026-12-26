@@ -78,6 +78,9 @@ app.get("/api/recipes", async (req, res) => {
 
 
 // Start the server
-app.listen(PORT, function () {
+const server = app.listen(PORT, function () {
     console.log(`Server running at http://localhost:${PORT}`);
 });
+
+// Export app and server for API testing
+module.exports = { app, server };
