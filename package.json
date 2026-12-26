@@ -4,7 +4,7 @@
   "description": "A simple recipe management website where users can create, view, edit, and manage their favorite recipes.",
   "main": "index.js",
   "scripts": {
-    "test": "jest ==verbose"
+    "test": "jest --verbose"
   },
   "repository": {
     "type": "git",
