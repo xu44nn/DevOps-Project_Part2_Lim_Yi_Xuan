@@ -1,6 +1,6 @@
-import { test, expect } from '@playwright/test';
-import fs from 'fs/promises';
-import path from 'path';
+const { test, expect } = require('@playwright/test');
+const fs = require('fs/promises');
+const path = require('path');
 
 const BASE_URL = 'http://localhost:3000';
 const RECIPES_FILE = path.resolve('utils/recipes.json');
