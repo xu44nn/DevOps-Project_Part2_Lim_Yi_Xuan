@@ -17,6 +17,12 @@ module.exports = defineConfig({
     use: {
         trace: 'on-first-retry',
         headless: true,
+
+      // Automatically capture screenshots when tests fail
+      screenshot: 'only-on-failure',
+
+      // Retain video recordings when tests fail
+      video: 'retain-on-failure',
     },
 
     projects: [

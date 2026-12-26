@@ -14,6 +14,7 @@ async function convertCoverage() {
     await fs.access(coverageDir);
   } catch {
     console.log('No coverage data found.');
+    process.exitCode = 1;
     return;
   }
 
@@ -63,6 +64,7 @@ async function convertCoverage() {
 
   if (!Object.keys(coverageMap.data).length) {
     console.log('No coverage data was converted.');
+    process.exitCode = 1;
     return;
   }
 
@@ -76,6 +78,58 @@ async function convertCoverage() {
   // Generate HTML and lcov reports
   const context = createContext({ dir: istanbulCoverageDir, coverageMap });
   ['html', 'lcovonly'].forEach(type => reports.create(type).execute(context));
+
+    // Retrieve coverage for my Update Recipe feature
+    const targetFile = coverageMap.files().find(
+        file => path.basename(file) === 'lim-yi-xuan.js'
+    );
+
+    if (!targetFile) {
+        console.error('Update Recipe coverage data not found.');
+        process.exitCode = 1;
+        return;
+    }
+
+    const summary = coverageMap
+        .fileCoverageFor(targetFile)
+        .toSummary().data;
+
+    // Define minimum coverage thresholds
+    const thresholds = {
+        lines: 80,
+        statements: 80,
+        functions: 80,
+        branches: 80
+    };
+
+    // Store metrics that do not meet the threshold
+    let belowThreshold = [];
+
+    console.log('\nFrontend Coverage: lim-yi-xuan.js');
+
+    // Check each coverage metric
+    for (const [metric, threshold] of Object.entries(thresholds)) {
+        const covered = summary[metric].pct;
+
+        console.log(`${metric}: ${covered}% (minimum ${threshold}%)`);
+
+        if (covered < threshold) {
+            belowThreshold.push(
+                `${metric}: ${covered}% (below ${threshold}%)`
+            );
+        }
+    }
+
+    // Display threshold results
+    if (belowThreshold.length > 0) {
+        console.error('\nX Coverage threshold NOT met:');
+
+        belowThreshold.forEach(msg => console.error(` - ${msg}`));
+
+        process.exitCode = 1;
+    } else {
+        console.log('\n✓ All coverage thresholds met.');
+    }
 
   console.log(`Coverage report generated in ${istanbulCoverageDir}`);
 }
